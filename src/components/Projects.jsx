@@ -1,72 +1,82 @@
 import React from 'react';
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
-import { motion } from 'framer-motion';
+import { FaExternalLinkAlt, FaGithub, FaArrowRight } from 'react-icons/fa';
 
 const Projects = () => {
-  const projectList = [
+  const projects = [
     {
-      title: "Flipkart Clone",
-      desc: "Responsive e-commerce user interface inspired by Flipkart. Built with ReactJS and vanilla CSS to provide a modern shopping experience.",
-      tech: ["ReactJS", "CSS", "JSX"],
-      github: "https://github.com/kevinpatel8292-alt/flipkart-clone",
-      demo: "#",
-      img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=80"
+      title: 'Task Manager App',
+      featured: true,
+      description: 'A task manager application to add, edit, delete and manage tasks efficiently with local storage and filtering.',
+      tags: ['React', 'Tailwind CSS', 'JavaScript'],
+      liveLink: '#',
+      githubLink: '#',
+      imagePlaceholder: 'radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.2), transparent 70%)',
+      mainColor: '#a855f7'
     },
     {
-      title: "Weather App",
-      desc: "A dynamic weather application providing real-time forecasts, interactive maps, and location-based weather updates.",
-      tech: ["ReactJS", "OpenWeather API", "CSS3"],
-      github: "https://github.com/kevinpatel8292-alt/weather-app",
-      demo: "#",
-      img: "/weather.png"
+      title: 'E-Commerce Website',
+      featured: true,
+      description: 'A fully responsive e-commerce website with product filtering, cart functionality and secure checkout UI.',
+      tags: ['React', 'Redux', 'Stripe API'],
+      liveLink: '#',
+      githubLink: '#',
+      imagePlaceholder: 'radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.2), transparent 70%)',
+      mainColor: '#22c55e'
     }
   ];
 
   return (
-    <section id="projects" className="projects">
-      <motion.div 
-        className="container"
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-      >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3rem' }}>
-          <div>
-            <h2 className="section-title" style={{ textAlign: 'left', margin: '0 0 1rem', transform: 'none', left: 0, fontSize: '1.2rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--primary-color)' }}>&#x2014; PORTFOLIO</h2>
-            <h3 style={{ fontSize: '2.5rem' }}>Featured Projects</h3>
-          </div>
-          <a href="#" style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.5rem', textTransform: 'uppercase', letterSpacing: '1px' }}>View All <span style={{ fontSize: '1.2rem' }}>&rarr;</span></a>
+    <section id="projects" style={{ padding: '2rem 0 4rem', position: 'relative', zIndex: 1 }}>
+      <div className="container">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+          <h2 style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--text-color)' }}>Projects</h2>
+          <a href="#all-projects" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--primary-color)', fontSize: '0.9rem', fontWeight: '600' }}>
+            View All Projects <FaArrowRight />
+          </a>
         </div>
-        <div className="projects-grid">
-          {projectList.map((project, index) => (
-            <motion.div 
-              className="project-card" 
-              key={index}
-              whileHover={{ y: -10 }}
-              transition={{ type: "spring", stiffness: 300 }}
-              style={{ display: 'flex', flexDirection: 'column' }}
-            >
-              <div className="project-content" style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '1.5rem' }}>
-                <div style={{ display: 'inline-block', background: 'var(--primary-color)', padding: '0.4rem 1rem', borderRadius: '20px', fontSize: '0.8rem', color: '#fff', marginBottom: '1rem', alignSelf: 'flex-start' }}>
-                  {project.tech[0]}
+        
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '2rem' }}>
+          {projects.map((project, index) => (
+            <div key={index} style={{ background: 'var(--card-bg)', borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--border-color)', boxShadow: 'var(--shadow)', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ display: 'flex', gap: '1.5rem', padding: '1.5rem' }}>
+                <div style={{ width: '150px', height: '100px', borderRadius: '8px', background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' }}>
+                  <div style={{ position: 'absolute', inset: 0, background: project.imagePlaceholder }}></div>
+                  <div style={{ width: '60%', height: '40%', background: project.mainColor, borderRadius: '4px', opacity: 0.8, boxShadow: `0 0 20px ${project.mainColor}` }}></div>
                 </div>
-                <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>{project.title}</h3>
-                <p style={{ flex: 1 }}>{project.desc}</p>
                 
-                <div className="project-links" style={{ marginTop: '2rem' }}>
-                  <a href={project.demo} target="_blank" rel="noreferrer" className="btn" style={{ flex: 1, background: 'var(--primary-color)', color: '#fff' }}>
-                    View Project
-                  </a>
-                  <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-outline" style={{ flex: 1, border: '1px solid var(--border-color)', color: 'var(--text-color)' }}>
-                    <FaGithub /> Github
-                  </a>
+                <div style={{ flex: 1 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                    <h3 style={{ fontSize: '1.1rem', fontWeight: '700' }}>{project.title}</h3>
+                    {project.featured && (
+                      <span style={{ background: 'var(--primary-color)', color: 'white', padding: '0.1rem 0.5rem', borderRadius: '12px', fontSize: '0.7rem', fontWeight: '600' }}>Featured</span>
+                    )}
+                  </div>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', lineHeight: '1.5', marginBottom: '1rem' }}>
+                    {project.description}
+                  </p>
+                  
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
+                    {project.tags.map((tag, i) => (
+                      <span key={i} style={{ background: 'rgba(255,255,255,0.05)', color: 'var(--text-secondary)', padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.75rem' }}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  
+                  <div style={{ display: 'flex', gap: '1rem' }}>
+                    <a href={project.liveLink} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--secondary-color)', fontSize: '0.85rem', fontWeight: '500' }}>
+                      Live Demo <FaExternalLinkAlt />
+                    </a>
+                    <a href={project.githubLink} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--text-secondary)', fontSize: '0.85rem', fontWeight: '500' }}>
+                      GitHub <FaGithub />
+                    </a>
+                  </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };

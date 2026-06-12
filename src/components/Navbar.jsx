@@ -1,33 +1,44 @@
 import React, { useState } from 'react';
-import { FaBars, FaTimes, FaSun, FaMoon } from 'react-icons/fa';
+import { FaBars, FaTimes, FaRegSun, FaRegMoon } from 'react-icons/fa';
 
 const Navbar = ({ theme, toggleTheme }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeLink, setActiveLink] = useState('Home');
 
   const toggleMenu = () => setIsOpen(!isOpen);
+
+  const links = ['Home', 'About', 'Skills', 'Projects', 'Contact'];
 
   return (
     <nav className="navbar">
       <div className="container">
-        <a href="#home" className="logo" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.5rem', fontWeight: 'bold' }}>
-          Kevin Patel
+        <a href="#home" className="logo" onClick={() => setActiveLink('Home')} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.5rem', fontWeight: '800' }}>
+          <span style={{ color: 'var(--text-color)' }}>KP Portfolio</span>
         </a>
         
         <ul className={`nav-links ${isOpen ? 'active' : ''}`}>
-          <li><a href="#home" onClick={() => setIsOpen(false)}>Home</a></li>
-          <li><a href="#about" onClick={() => setIsOpen(false)}>About</a></li>
-          <li><a href="#skills" onClick={() => setIsOpen(false)}>Skills</a></li>
-          <li><a href="#experience" onClick={() => setIsOpen(false)}>Experience</a></li>
-          <li><a href="#projects" onClick={() => setIsOpen(false)}>Projects</a></li>
-          <li><a href="#contact" onClick={() => setIsOpen(false)}>Contact</a></li>
+          {links.map((link) => (
+            <li key={link}>
+              <a 
+                href={`#${link.toLowerCase()}`} 
+                onClick={() => {
+                  setIsOpen(false);
+                  setActiveLink(link);
+                }}
+                className={activeLink === link ? 'active-link' : ''}
+              >
+                {link}
+              </a>
+            </li>
+          ))}
         </ul>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle Theme">
-            {theme === 'light' ? <FaMoon /> : <FaSun />}
+          <button className="icon-btn theme-toggle" onClick={toggleTheme} aria-label="Toggle Theme">
+            {theme === 'light' ? <FaRegMoon /> : <FaRegSun />}
           </button>
           
-          <button className="hamburger" onClick={toggleMenu} aria-label="Toggle Menu">
+          <button className="icon-btn hamburger" onClick={toggleMenu} aria-label="Toggle Menu">
             {isOpen ? <FaTimes /> : <FaBars />}
           </button>
         </div>

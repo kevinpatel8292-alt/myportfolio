@@ -1,15 +1,9 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { FaPaperPlane, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from 'react-icons/fa';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    message: ''
-  });
-
-  const [status, setStatus] = useState({ type: '', msg: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -17,23 +11,8 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const { firstName, lastName, email, message } = formData;
-    const name = `${firstName} ${lastName}`.trim();
-
-    if (!firstName || !email || !message) {
-      setStatus({ type: 'error', msg: 'Please fill in all required fields.' });
-      return;
-    }
-
-    // Basic email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      setStatus({ type: 'error', msg: 'Please enter a valid email address.' });
-      return;
-    }
-
-    setStatus({ type: '', msg: 'Sending...' });
-
+    setIsSubmitting(true);
+    
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -43,116 +22,106 @@ const Contact = () => {
         },
         body: JSON.stringify({
           access_key: "fe7fdadf-0c9e-4a97-a73c-c5cd8cda214c",
-          from_name: "Portfolio",
-          subject: "New Message from Portfolio",
-          name,
-          email,
-          message,
+          ...formData
         }),
       });
       
-      const result = await response.json();
+      const json = await response.json();
       
-      if (result.success) {
-        setStatus({ type: 'success', msg: 'Thank you! Your message has been sent successfully.' });
-        setFormData({ firstName: '', lastName: '', email: '', message: '' });
+      if (json.success) {
+        setFormData({ name: '', email: '', message: '' });
+        alert('Message sent successfully!');
       } else {
-        setStatus({ type: 'error', msg: result.message || 'Something went wrong.' });
+        alert('Failed to send message: ' + json.message);
       }
     } catch (error) {
-      setStatus({ type: 'error', msg: 'Failed to send message. Please try again.' });
+      console.error(error);
+      alert('Something went wrong!');
+    } finally {
+      setIsSubmitting(false);
     }
-    
-    // clear msg after 4s
-    setTimeout(() => {
-      setStatus({ type: '', msg: '' });
-    }, 4000);
   };
 
   return (
-    <section id="contact" className="contact">
-      <motion.div 
-        className="container"
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-      >
-        <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-          <h2 className="section-title" style={{ fontSize: '1.2rem', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '1rem', color: 'var(--primary-color)', transform: 'none', left: 0 }}>&#x2014; CONTACT &#x2014;</h2>
-          <h3 style={{ fontSize: '2.5rem', marginBottom: '1.5rem' }}>Let's build together</h3>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '3rem' }}>
-            <a href="mailto:kevin.patel8292@gmail.com" className="btn btn-outline" style={{ border: '1px solid var(--border-color)', color: 'var(--text-color)', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '8px', padding: '0.8rem 1.5rem' }}>
-              <span style={{ fontSize: '1.2rem' }}>&#9993;</span> kevin.patel8292@gmail.com
-            </a>
+    <div className="contact-card" style={{ background: 'var(--card-bg)', borderRadius: '16px', padding: '3rem', border: '1px solid var(--border-color)', boxShadow: 'var(--shadow)' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '4rem' }}>
+        
+        <div>
+          <h3 style={{ fontSize: '2rem', marginBottom: '1.5rem', color: 'var(--text-color)' }}>Contact Me</h3>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: '1.8', marginBottom: '2.5rem' }}>
+            Have a project in mind, a question, or just want to say hi? I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.
+          </p>
+          
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: 'rgba(168, 85, 247, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary-color)', fontSize: '1.2rem' }}>
+                <FaEnvelope />
+              </div>
+              <div>
+                <h4 style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '0.2rem' }}>Email</h4>
+                <p style={{ fontWeight: '600' }}>kevin.patel8292@gmail.com</p>
+              </div>
+            </div>
+            
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: 'rgba(34, 197, 94, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#22c55e', fontSize: '1.2rem' }}>
+                <FaMapMarkerAlt />
+              </div>
+              <div>
+                <h4 style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '0.2rem' }}>Location</h4>
+                <p style={{ fontWeight: '600' }}>India</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <form className="contact-form" onSubmit={handleSubmit} noValidate style={{ background: 'transparent', border: 'none', boxShadow: 'none', padding: 0 }}>
-          {status.msg && (
-            <div className={`msg ${status.type}`}>
-              {status.msg}
-            </div>
-          )}
-          
-          <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '1.5rem' }}>
-            <div className="form-group" style={{ flex: 1, marginBottom: 0 }}>
-              <label htmlFor="firstName">First Name</label>
+        <div style={{ background: 'rgba(255,255,255,0.02)', padding: '2.5rem', borderRadius: '16px', border: '1px solid var(--border-color)' }}>
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>Your Name</label>
               <input 
                 type="text" 
-                id="firstName" 
-                name="firstName" 
-                value={formData.firstName} 
-                onChange={handleChange} 
-                placeholder="John"
-                style={{ background: 'var(--bg-color)', border: 'none', borderBottom: '1px solid var(--border-color)', borderRadius: 0, padding: '1rem 0' }}
-              />
-            </div>
-            <div className="form-group" style={{ flex: 1, marginBottom: 0 }}>
-              <label htmlFor="lastName">Last Name</label>
-              <input 
-                type="text" 
-                id="lastName" 
-                name="lastName"
-                value={formData.lastName}
+                name="name" 
+                placeholder="Kevin Patel" 
+                value={formData.name}
                 onChange={handleChange}
-                placeholder="Doe"
-                style={{ background: 'var(--bg-color)', border: 'none', borderBottom: '1px solid var(--border-color)', borderRadius: 0, padding: '1rem 0' }}
+                required
+                style={{ width: '100%', padding: '1rem', background: 'var(--bg-color)', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'var(--text-color)', fontSize: '1rem', transition: 'border-color 0.3s ease' }}
               />
             </div>
-          </div>
-          
-          <div className="form-group">
-            <label htmlFor="email">Email Address</label>
-            <input 
-              type="email" 
-              id="email" 
-              name="email" 
-              value={formData.email} 
-              onChange={handleChange} 
-              placeholder="johndoe@gmail.com"
-              style={{ background: 'var(--bg-color)', border: 'none', borderBottom: '1px solid var(--border-color)', borderRadius: 0, padding: '1rem 0' }}
-            />
-          </div>
-          
-          <div className="form-group">
-            <label htmlFor="message">Message</label>
-            <textarea 
-              id="message" 
-              name="message" 
-              value={formData.message} 
-              onChange={handleChange} 
-              placeholder="Tell me about your project..."
-              style={{ background: 'var(--bg-color)', border: 'none', borderBottom: '1px solid var(--border-color)', borderRadius: 0, padding: '1rem 0', minHeight: '100px' }}
-            ></textarea>
-          </div>
-          
-          <button type="submit" className="btn btn-primary submit-btn" style={{ background: '#cbd5e1', color: '#0f172a', fontWeight: 'bold' }}>
-            Send Message &rarr;
-          </button>
-        </form>
-      </motion.div>
-    </section>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>Your Email</label>
+              <input 
+                type="email" 
+                name="email" 
+                placeholder="kevin@example.com" 
+                value={formData.email}
+                onChange={handleChange}
+                required
+                style={{ width: '100%', padding: '1rem', background: 'var(--bg-color)', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'var(--text-color)', fontSize: '1rem', transition: 'border-color 0.3s ease' }}
+              />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>Message</label>
+              <textarea 
+                name="message" 
+                placeholder="How can I help you?" 
+                value={formData.message}
+                onChange={handleChange}
+                required
+                rows="5"
+                style={{ width: '100%', padding: '1rem', background: 'var(--bg-color)', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'var(--text-color)', fontSize: '1rem', resize: 'vertical', transition: 'border-color 0.3s ease' }}
+              ></textarea>
+            </div>
+            
+            <button type="submit" className="btn" disabled={isSubmitting} style={{ background: 'var(--gradient)', color: 'white', padding: '1rem', borderRadius: '8px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.5rem', fontWeight: '600', border: 'none', cursor: isSubmitting ? 'not-allowed' : 'pointer', fontSize: '1rem', marginTop: '0.5rem', transition: 'opacity 0.3s ease', opacity: isSubmitting ? '0.7' : '1' }} onMouseEnter={(e) => { if(!isSubmitting) e.currentTarget.style.opacity = '0.9' }} onMouseLeave={(e) => { if(!isSubmitting) e.currentTarget.style.opacity = '1' }}>
+              {isSubmitting ? 'Sending...' : 'Send Message'} {!isSubmitting && <FaPaperPlane style={{ fontSize: '0.9rem' }} />}
+            </button>
+          </form>
+        </div>
+        
+      </div>
+    </div>
   );
 };
 
